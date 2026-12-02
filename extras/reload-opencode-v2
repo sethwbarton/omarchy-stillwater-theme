@@ -1,0 +1,30 @@
+#!/bin/bash
+# Omarchy's stock reload matches "opencode", not the V2 "opencode.exe".
+# Only signal clients that explicitly handle SIGUSR2; never the service.
+python - <<'PY'
+import os
+import signal
+from pathlib import Path
+
+for process in Path("/proc").iterdir():
+    if not process.name.isdigit():
+        continue
+    try:
+        if process.stat().st_uid != os.getuid():
+            continue
+        if (process / "comm").read_text().strip() != "opencode.exe":
+            continue
+        args = (process / "cmdline").read_bytes().split(b"\0")
+        if b"serve" in args:
+            continue
+        status = dict(
+            line.split(":", 1)
+            for line in (process / "status").read_text().splitlines()
+            if ":" in line
+        )
+        caught = int(status["SigCgt"].strip(), 16)
+        if caught & (1 << (signal.SIGUSR2 - 1)):
+            os.kill(int(process.name), signal.SIGUSR2)
+    except (OSError, ValueError, KeyError):
+        continue
+PY
