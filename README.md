@@ -32,6 +32,9 @@ wallpapers with `omarchy theme bg next`.
   and icons use Yaru blue.
 - **Boot unlock screen.** A slate-to-cream Omarchy wordmark for the disk unlock
   screen. Pick it with `omarchy plymouth switcher`.
+- **RGB lighting.** `keyboard.rgb` holds a deeper slate (`#4c6c94`) for LED
+  hardware. LEDs show colours without a display's gamma, so the pale on-screen
+  accent would glow almost white; this value keeps the same slate blue.
 
 ### Shadows and rounded corners
 
