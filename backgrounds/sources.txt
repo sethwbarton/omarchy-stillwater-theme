@@ -1,8 +1,0 @@
-01-alpine-stillness.jpg
-Image source: https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=3840&q=90
-
-02-open-water.jpg
-Image source: https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=3840&q=90
-
-Downloaded from Unsplash and locally graded with reduced saturation,
-softened highlights, and a subtle charcoal/slate cast for Stillwater.

@@ -1,9 +1,9 @@
 # Stillwater
 
-A quiet, dark [Omarchy](https://omarchy.org/) theme: charcoal grays,
-warm ivory text, and muted slate-blue accents.
+A calm, dark [Omarchy](https://omarchy.org/) theme in blue-hour slate and warm
+ivory, with eight cinematic landscape wallpapers graded to match.
 
-![Alpine Stillness wallpaper](backgrounds/01-alpine-stillness.jpg)
+![Stillwater desktop preview](preview.png)
 
 ## Install
 
@@ -12,30 +12,55 @@ omarchy theme install https://github.com/sethwbarton/omarchy-stillwater-theme.gi
 ```
 
 This installs and applies Stillwater. Omarchy's installer replaces any existing
-theme directory with the same name; back up local Stillwater edits first.
+theme directory with the same name, so back up local Stillwater edits first.
 
-To select it later:
+Switch back to it later with `omarchy theme set Stillwater`, and cycle the
+wallpapers with `omarchy theme bg next`.
 
-```sh
-omarchy theme set Stillwater
-```
+## What's included
 
-Cycle between the alpine lake and open-water wallpapers:
+- **Palette.** A slate-charcoal base, ivory text, and muted natural accents:
+  clay, sand, wheat, sage, sea glass, slate, and heather. Body text has 11:1
+  contrast against the background, and every accent at least 5:1.
+- **Gradient borders.** The active window gets a slate-to-cream border, which
+  the Omarchy shell reuses for notifications, popups, and the lock screen.
+- **Eight wallpapers** at 5160 × 2160 (21:9). They fill ultrawide displays and
+  crop cleanly to 16:9 4K. They range from bright Himalayan haze to a moonlit
+  fjord.
+- **App theming.** Terminals, btop, Neovim, OpenCode, and Omarchy's other themed
+  apps follow the palette. Brave and other Chromium browsers get a slate tint,
+  and icons use Yaru blue.
+- **Boot unlock screen.** A slate-to-cream Omarchy wordmark for the disk unlock
+  screen. Pick it with `omarchy plymouth switcher`.
 
-```sh
-omarchy theme bg next
-```
+### Shadows and rounded corners
 
-## App integration
+`hyprland.lua` adds soft window shadows and 6 px rounded corners. Omarchy does
+not load Lua from themes installed with `omarchy theme install`, and it says so
+during the install. A git install still gets the gradient borders, which come
+from `colors.toml`. For the shadows and corners, copy the `decoration` block from
+`hyprland.lua` into `~/.config/hypr/looknfeel.lua`.
 
-The theme supplies `colors.toml`. Current Omarchy generates matching terminal,
-editor, shell, and other supported app configurations from this palette.
-Its browser integration applies the charcoal `#202326` color to Brave and
-other supported Chromium browsers. Websites retain their own styling.
+## Wallpapers
 
-In OpenCode V2, choose the **system** theme to follow the terminal palette.
+![The eight Stillwater wallpapers](assets/wallpapers.jpg)
 
-### Optional OpenCode V2 reload fix
+| File | Scene |
+| --- | --- |
+| `01-himalayan-haze` | Layered ridges of the Shivalik Himalayas |
+| `02-altaussee-fog` | A lone tree as fog lifts off Lake Altaussee |
+| `03-burabay-winter` | A snow-covered granite peak in Burabay |
+| `04-maligne-dawn` | Morning mist on Maligne Lake |
+| `05-reed-island` | Reeds and bare trees on a still Frisian lake |
+| `06-shuswap-storm` | A winter storm over Shuswap Lake |
+| `07-himalayan-sunset` | Evening light breaking over the Himalayas |
+| `08-brofjorden-moon` | A half moon over Brofjorden |
+
+All eight are Wikimedia Commons Featured Pictures, cropped and colour graded for
+this theme. Photographers, sources, and licenses are listed in
+[`backgrounds/CREDITS.md`](backgrounds/CREDITS.md).
+
+## Optional OpenCode V2 reload fix
 
 Some Omarchy versions reload processes named `opencode`, while OpenCode V2
 can run as `opencode.exe`. If running OpenCode windows do not update on theme
@@ -49,16 +74,3 @@ The hook uses Python 3 and only signals your own `opencode.exe` clients that
 explicitly handle the reload signal. It skips the background service and
 does not restart sessions. It is optional and is not automatically installed
 by the theme installer.
-
-## Wallpapers
-
-Two 3840 × 2560 photographs downloaded from Unsplash, locally graded with
-reduced saturation, softened highlights, and a subtle charcoal/slate cast.
-
-- **Alpine Stillness** — mountain lake and mist.
-- **Open Water** — quiet waves beneath an open sky.
-
-Original image URLs and modification notes are in
-[`backgrounds/sources.txt`](backgrounds/sources.txt).
-The photographs are subject to the [Unsplash License](https://unsplash.com/license);
-they are not original photographs by this repository's author.
